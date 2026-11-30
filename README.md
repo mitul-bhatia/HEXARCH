@@ -1,3 +1,5 @@
+![HEXARCH](docs/banner.svg)
+
 <div align="center">
 
 # HEXARCH
@@ -16,6 +18,13 @@
 <img alt="Verilog" src="https://img.shields.io/badge/Verilog-Icarus_12%2B-5b6b7b">
 
 </div>
+
+Can a CPU fetch an instruction and read data in the same cycle? With separate memories (Harvard) it can. With one shared memory it has to wait its turn. We built both in Verilog around the same controller and counted the cycles.
+
+On the demo program Harvard finishes in 4 cycles and shared memory in 6. The rule behind it: a program of N instructions with M loads or stores takes N + 1 cycles on Harvard and N + 1 + M on shared memory. With no data accesses the two tie.
+
+2,000 randomized tests and 11 hand-written scenarios run on every push. I did the top-level integration, the controller, the build, the report and the video.
+
 
 > **One idea:** separate instruction and data paths (**Harvard**) let an instruction fetch and a data access happen in the same clock cycle. A **von Neumann-style** shared single-port memory must take turns. We build both around the same controller and measure the difference cycle by cycle.
 
