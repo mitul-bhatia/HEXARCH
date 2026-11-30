@@ -1,3 +1,5 @@
+![HEXARCH](docs/banner.svg)
+
 <div align="center">
 
 # HEXARCH
